@@ -23,6 +23,13 @@ updates:
       # catalog says another minor, so a new minor or major of Kotlin is a change of its own, made with them.
       - dependency-name: 'org.jetbrains.kotlin*'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # validity-ktor and validity-spring compile against the lowest Ktor and Spring they support, so those never move
+      # by themselves. The `-latest` versions of the catalog come through other artifacts, which are not ignored.
+      - dependency-name: 'io.ktor:ktor-server-*'
+      - dependency-name: 'io.ktor:ktor-serialization-*'
+      - dependency-name: 'org.jetbrains.kotlinx:kotlinx-serialization-*'
+      - dependency-name: 'org.springframework:spring-*'
+      - dependency-name: 'org.springframework.boot:spring-boot-*'
 
   # The tools of the docs site: Mintlify, Vale, Stylelint and the checks.
   - package-ecosystem: npm

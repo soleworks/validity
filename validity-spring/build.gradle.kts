@@ -4,9 +4,16 @@ plugins {
 
 description = "Validates the request bodies of a Spring Boot application with Validity, and answers every broken rule."
 
-// The module compiles against the lowest Spring Boot it supports. CI also runs its tests on the latest Spring Boot:
-// ./gradlew :validity-spring:test -PspringBootTestVersion=latest.release
-val springBootTestVersion: String? = providers.gradleProperty("springBootTestVersion").orNull
+// The module compiles against the lowest Spring Boot it supports. CI also runs its tests on the latest Spring Boot the
+// catalog pins:
+// ./gradlew :validity-spring:test -PspringBootLatest
+val springBootTestVersion: String? =
+    if (providers.gradleProperty("springBootLatest").isPresent) {
+        libs.versions.spring.boot.latest
+            .get()
+    } else {
+        null
+    }
 
 dependencies {
     api(project(":validity-core"))
