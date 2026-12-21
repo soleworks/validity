@@ -19,9 +19,6 @@ private val CONSTRAINT_SECTION_FORMAT = Regex(
     """^### `(\w+)`(.*?)(?=^#{2,3} |\z)""",
     setOf(RegexOption.MULTILINE, RegexOption.DOT_MATCHES_ALL)
 )
-private val CONSTRAINT_FACTS_FORMAT = Regex(
-    """<ConstraintFacts code="(\w+)"(?: message="([^"]*)" change='(?:(\w+) \{ )?(\w+) = "…"(?: })?')? />"""
-)
 private val MESSAGE_PROPERTY_FORMAT = Regex("""public var (\w+): String = "([^"]*)"""")
 private val MESSAGE_DEFAULT_FORMAT = Regex("""message(: String)? = (messages|phoneMessages)\.""")
 private val VARIABLE_USE_FORMAT = Regex("""\{\{(\w+)}}""")
@@ -397,32 +394,6 @@ class DocsConventionsTest {
                 .map { page -> page.docsPath.removeSuffix(".mdx") }
                 .filterNot { page -> page in listed }
                 .shouldListNothing()
-        }
-    }
-}
-
-private class ConstraintSection(
-    val page: File,
-    val name: String,
-    text: String
-) {
-    /** The groups of its ConstraintFacts (code, message, block and name of the message), or `null` without one. */
-    val facts: List<String>? = CONSTRAINT_FACTS_FORMAT.find(text)?.groupValues
-
-    fun messageMismatch(
-        withDefault: Set<String>,
-        messages: Map<Pair<String, String>, String>
-    ): String? {
-        val (message, block, key) = facts?.drop(2) ?: return null
-        val expected = messages[block to key]
-        val where = "${page.docsPath}: $name"
-
-        return when {
-            message.isEmpty() && name in withDefault -> "$where has no message"
-            message.isEmpty() -> null
-            expected == null -> "$where points at no message $block.$key"
-            expected != message -> """$where says "$message", the code "$expected""""
-            else -> null
         }
     }
 }
