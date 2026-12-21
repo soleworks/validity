@@ -16,9 +16,12 @@ dependencies {
     testImplementation(libs.ktor.serialization.jackson)
 }
 
-// The module compiles against the lowest Ktor it supports. CI also runs its tests on the latest Ktor:
-// ./gradlew :validity-ktor:test -PktorTestVersion=latest.release
-providers.gradleProperty("ktorTestVersion").orNull?.let { ktorTestVersion ->
+// The module compiles against the lowest Ktor it supports. CI also runs its tests on the latest Ktor the catalog pins:
+// ./gradlew :validity-ktor:test -PktorLatest
+if (providers.gradleProperty("ktorLatest").isPresent) {
+    val ktorTestVersion =
+        libs.versions.ktor.latest
+            .get()
     configurations.named("testRuntimeClasspath") {
         resolutionStrategy.eachDependency {
             if (requested.group == "io.ktor") useVersion(ktorTestVersion)

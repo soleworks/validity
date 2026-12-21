@@ -17,6 +17,10 @@ kotlinx-serialization = "1.7.3"
 # versions always win over them.
 spring-boot = "3.5.0"
 spring-framework = "6.2.7"
+# The newest Ktor and Spring Boot, which CI runs the tests on too. Pinned, so a run never changes by itself: Dependabot
+# bumps them.
+ktor-latest = "3.6.3"
+spring-boot-latest = "4.2.1"
 
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -48,3 +52,7 @@ spring-webmvc = { module = "org.springframework:spring-webmvc", version.ref = "s
 spring-webflux = { module = "org.springframework:spring-webflux", version.ref = "spring-framework" }
 jackson2-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin" }
 jackson3-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+# Dependabot finds a version through a library. Each of these is one that no build uses, so that it can bump it while
+# it leaves alone the lowest versions above.
+ktor-latest = { module = "io.ktor:ktor-bom", version.ref = "ktor-latest" }
+spring-boot-latest = { module = "org.springframework.boot:spring-boot", version.ref = "spring-boot-latest" }
