@@ -196,7 +196,7 @@ public fun ValidationNode<LocalDateTime>.withinNext(
     duration = duration,
     code = "withinNext",
     message = message,
-    window = { value, now, length -> value in now..now.plus(length.toJavaDuration()) },
+    window = { value, now, length -> value in now..now + length.toJavaDuration() },
     now = { LocalDateTime.now(clock) }
 )
 
@@ -240,7 +240,7 @@ public fun ValidationNode<ZonedDateTime>.withinNext(
     duration = duration,
     code = "withinNext",
     message = message,
-    window = { value, now, length -> value in now..now.plus(length.toJavaDuration()) },
+    window = { value, now, length -> value in now..now + length.toJavaDuration() },
     now = { ZonedDateTime.now(clock) }
 )
 
@@ -284,7 +284,7 @@ public fun ValidationNode<OffsetDateTime>.withinNext(
     duration = duration,
     code = "withinNext",
     message = message,
-    window = { value, now, length -> value in now..now.plus(length.toJavaDuration()) },
+    window = { value, now, length -> value in now..now + length.toJavaDuration() },
     now = { OffsetDateTime.now(clock) }
 )
 
@@ -328,7 +328,7 @@ public fun ValidationNode<Instant>.withinNext(
     duration = duration,
     code = "withinNext",
     message = message,
-    window = { value, now, length -> value in now..now.plus(length.toJavaDuration()) },
+    window = { value, now, length -> value in now..now + length.toJavaDuration() },
     now = { Instant.now(clock) }
 )
 
@@ -414,7 +414,7 @@ public fun ValidationNode<LocalDateTime>.withinLast(
     duration = duration,
     code = "withinLast",
     message = message,
-    window = { value, now, length -> value in now.minus(length.toJavaDuration())..now },
+    window = { value, now, length -> value in now - length.toJavaDuration()..now },
     now = { LocalDateTime.now(clock) }
 )
 
@@ -458,7 +458,7 @@ public fun ValidationNode<ZonedDateTime>.withinLast(
     duration = duration,
     code = "withinLast",
     message = message,
-    window = { value, now, length -> value in now.minus(length.toJavaDuration())..now },
+    window = { value, now, length -> value in now - length.toJavaDuration()..now },
     now = { ZonedDateTime.now(clock) }
 )
 
@@ -502,7 +502,7 @@ public fun ValidationNode<OffsetDateTime>.withinLast(
     duration = duration,
     code = "withinLast",
     message = message,
-    window = { value, now, length -> value in now.minus(length.toJavaDuration())..now },
+    window = { value, now, length -> value in now - length.toJavaDuration()..now },
     now = { OffsetDateTime.now(clock) }
 )
 
@@ -546,7 +546,7 @@ public fun ValidationNode<Instant>.withinLast(
     duration = duration,
     code = "withinLast",
     message = message,
-    window = { value, now, length -> value in now.minus(length.toJavaDuration())..now },
+    window = { value, now, length -> value in now - length.toJavaDuration()..now },
     now = { Instant.now(clock) }
 )
 
