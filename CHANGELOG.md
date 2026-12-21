@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/soleworks/validity/compare/v0.6.0...v0.6.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **spring:** read a request body as the wrapped reader does ([#91](https://github.com/soleworks/validity/issues/91)) ([1cfd393](https://github.com/soleworks/validity/commit/1cfd3936cb571b98bbc5746de72488a228ed9c1c))
+
 ## [0.6.0](https://github.com/soleworks/validity/compare/v0.5.0...v0.6.0) (2026-11-27)
 
 
