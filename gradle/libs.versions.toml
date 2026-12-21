@@ -50,6 +50,7 @@ spring-boot-starter-webflux = { module = "org.springframework.boot:spring-boot-s
 spring-web = { module = "org.springframework:spring-web", version.ref = "spring-framework" }
 spring-webmvc = { module = "org.springframework:spring-webmvc", version.ref = "spring-framework" }
 spring-webflux = { module = "org.springframework:spring-webflux", version.ref = "spring-framework" }
+spring-test = { module = "org.springframework:spring-test" }
 jackson2-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin" }
 jackson3-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
 # Dependabot finds a version through a library. Each of these is one that no build uses, so that it can bump it while

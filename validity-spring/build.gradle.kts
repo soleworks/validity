@@ -29,6 +29,7 @@ dependencies {
     testImplementation(platform(libs.spring.boot.dependencies))
     testImplementation(libs.spring.boot.starter.web)
     testImplementation(libs.spring.boot.starter.webflux)
+    testImplementation(libs.spring.test)
     testImplementation(libs.kotlinx.serialization.json)
     // Spring Boot 3 reads JSON with Jackson 2, and Spring Boot 4 with Jackson 3.
     testRuntimeOnly(
