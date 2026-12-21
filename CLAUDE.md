@@ -3,6 +3,8 @@
 Read `README.md` before changing what a user writes, and `RELEASING.md` before changing the build, the
 version or the public API.
 
+Issues go to the Linear workspace `soleworks`, through the claude.ai `Linear` connector, team Soleworks (`SOL`). Each issue takes one `Type` label and every `Module` label (`core`, `ktor`, `spring`, `phone`) the change touches.
+
 ## Before writing code
 
 Load the `coding-knowledge` skill. Before changing the docs site in `docs/`, read its `docs-site/` folder.
